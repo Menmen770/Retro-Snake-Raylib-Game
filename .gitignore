@@ -1,0 +1,22 @@
+# קבצים שנוצרו על ידי מערכת ההידור (C++ Compiler)
+*.o
+*.exe
+*.dll
+*.aps
+
+# קבצי בנייה והרצה כלליים
+app.exe
+launch.exe
+main.exe
+resource.exe
+resources.exe
+tasks.exe
+resources.o
+app.aps
+
+# ספריות C++ שניתנות לשחזור
+libgcc_s_dw2-1.dll
+libstdc++-6.dll
+
+# הגדרות סביבת עבודה (אופציונלי, לפעמים כדאי לשמור, אבל נניח שאתה לא רוצה)
+.vscode/
