@@ -15,7 +15,7 @@ int main () {
     InitWindow(2*offset + cellSize * cellCount, 2*offset + cellSize * cellCount , "Retro Snake");
     
     // הוספת לוגו לחלון הפועל:
-    Image logoIcon = LoadImage("Graphics/my_game_icon.png"); 
+    Image logoIcon = LoadImage("Graphics/logo.png"); 
     SetWindowIcon(logoIcon);                               
     UnloadImage(logoIcon);
     SetTargetFPS(60);  // מגדיר את קצב הפריימים הרצוי

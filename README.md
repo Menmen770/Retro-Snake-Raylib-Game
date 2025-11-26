@@ -1,3 +1,11 @@
+<p align="center">
+  <img src="Graphics/logo.png" alt="Retro Snake Game Logo" width="200">
+</p>
+
+<p align="center">
+  <img src="Graphics/gameplay.png" alt="Snake Gameplay" width="600">
+</p>
+
 # 🐍 Retro Snake Game (C++ + Raylib)
 
 A classic Snake game with modern features including high scores system, player names, and retro graphics.
@@ -18,11 +26,14 @@ snake-Raylib-CPP-Templat/
 ├── utils.h/cpp           # Helper functions (timing, collision)
 ├── colors.h              # Color definitions
 ├── constants.h           # Game constants (grid size, etc.)
-├── Makefile              # Build configuration
-├── resources.rc          # Windows resources
-├── Graphics/             # Game textures (food.png)
-├── Sounds/               # Sound effects (eat.mp3)
+├── Graphics/             # Game textures and images
+│   ├── logo.png          # Game logo
+│   ├── logo.ico          # Windows icon
+│   ├── gameplay.png      # Screenshot for README
+│   └── food.png          # Food texture
+├── Sounds/               # Sound effects (eat.mp3, gameOver.mp3)
 ├── backup/               # Backup of original monolithic code
+├── Makefile              # Build configuration
 ├── GAME_README.txt       # End-user documentation
 └── RetroSnake-Game.zip   # Distribution package for players
 ```

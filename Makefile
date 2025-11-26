@@ -375,16 +375,7 @@ OBJS = $(SRC:$(SRC_DIR)/%.c=$(OBJ_DIR)/%.o)
 # --- הוספות מותאמות אישיות ---
 
 # הוספת main.o לרשימת האובייקטים (נדרש עבור main.cpp בתיקיית השורש)
-OBJS += main.o 
-
-# הגדרת קבצי מדיה (Embedding Assets) - לא בשימוש כרגע
-ASSET_DIR = Graphics Sounds
-ASSETS = $(wildcard $(ASSET_DIR)/*.png) $(wildcard $(ASSET_DIR)/*.mp3)
-
-# Create sanitized object names under OBJ_DIR to avoid target name conflicts
-# e.g. Graphics/sprite.png -> obj/Graphics_sprite_png.o
-ASSET_OBJS = $(foreach a,$(ASSETS),$(OBJ_DIR)/$(subst /,_,$(subst .,_,$(a))).o)
-OBJS += $(ASSET_OBJS)
+OBJS += main.o
 
 # Generate per-asset rules to embed assets into object files without colliding with directory names
 # Uses eval to create a rule per asset:
