@@ -374,17 +374,10 @@ OBJS = $(SRC:$(SRC_DIR)/%.c=$(OBJ_DIR)/%.o)
 
 # --- הוספות מותאמות אישיות ---
 
-# הגדרת אייקון משאבי Windows
-RC_FILE = resources.rc
-RC_OBJ = $(RC_FILE:.rc=.o)
-
 # הוספת main.o לרשימת האובייקטים (נדרש עבור main.cpp בתיקיית השורש)
 OBJS += main.o 
 
-# הוספת קובץ הריסורס לרשימת האובייקטים הכללית
-OBJS += $(RC_OBJ)
-
-# הגדרת קבצי מדיה (Embedding Assets)
+# הגדרת קבצי מדיה (Embedding Assets) - לא בשימוש כרגע
 ASSET_DIR = Graphics Sounds
 ASSETS = $(wildcard $(ASSET_DIR)/*.png) $(wildcard $(ASSET_DIR)/*.mp3)
 
@@ -416,31 +409,13 @@ all:
 	$(MAKE) $(MAKEFILE_PARAMS)
 
 # Project target defined by PROJECT_NAME
-$(PROJECT_NAME): $(OBJS) $(RC_OBJ)  # ודא ש-$(RC_OBJ) מופיע כאן כתנאי מוקדם
-	$(CC) -o $(PROJECT_NAME)$(EXT) $(OBJS) $(RC_OBJ) $(CFLAGS) $(INCLUDE_PATHS) $(LDFLAGS) $(LDLIBS) -D$(PLATFORM) 
-# ודא ש-$(RC_OBJ) מופיע כאן בפקודה
+$(PROJECT_NAME): $(OBJS)
+	$(CC) -o $(PROJECT_NAME)$(EXT) $(OBJS) $(CFLAGS) $(INCLUDE_PATHS) $(LDFLAGS) $(LDLIBS) -D$(PLATFORM)
 
 # Compile source files
 # NOTE: This pattern will compile every module defined on $(OBJS)
-#%.o: %.c
-$(OBJ_DIR)/%.o: $(SRC_DIR)/%.c
+%.o: %.cpp
 	$(CC) -c $< -o $@ $(CFLAGS) $(INCLUDE_PATHS) -D$(PLATFORM)
-# --- כלל לקמפול קובץ המשאבים (App Icon) ---
-# משתמש בכלי windres של MinGW לקמפול קובץ ה-RC לקובץ אובייקט.
-$(RC_OBJ): $(RC_FILE)
-	echo "Compiling resource file: $<"
-	windres $< -O coff -o $@
-
-# --- כלל לקמפול main.cpp בתיקיית השורש (החלק החדש ששאלת עליו) ---
-main.o: main.cpp
-	$(CC) -c $< -o $@ $(CFLAGS) $(INCLUDE_PATHS) -D$(PLATFORM)
-
-# --- כללים להטמעת נכסים (Images/Sounds Embedding) ---
-# הכללים האלה משתמשים ב-ld -r -b binary כדי להפוך קבצי מדיה למערך בייטים בתוך קובץ האובייקט.
-$(ASSET_DIR)/%.png.o: $(ASSET_DIR)/%.png
-	@echo "Embedding asset: $<"
-	$(LD) -r -b binary -o $@ $<
-
 
 # Clean everything
 clean:
