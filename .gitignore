@@ -1,22 +1,20 @@
-# קבצים שנוצרו על ידי מערכת ההידור (C++ Compiler)
+# Build artifacts
 *.o
 *.exe
 *.dll
 *.aps
 
-# קבצי בנייה והרצה כלליים
-app.exe
-launch.exe
-main.exe
-resource.exe
-resources.exe
-tasks.exe
-resources.o
-app.aps
+# Exception: Keep the distribution executable
+!RetroSnake.exe
 
-# ספריות C++ שניתנות לשחזור
-libgcc_s_dw2-1.dll
-libstdc++-6.dll
+# Backup folder
+backup/
 
-# הגדרות סביבת עבודה (אופציונלי, לפעמים כדאי לשמור, אבל נניח שאתה לא רוצה)
+# VS Code settings (optional - remove this line if you want to share .vscode settings)
 .vscode/
+
+# High scores (optional - remove this line if you want to track high scores in git)
+highscores.txt
+
+# Distribution package
+RetroSnake-Game.zip

@@ -1,60 +1,111 @@
-<p align="center">
-  <img src="assets/game_logo.png" alt="Retro Snake Raylib Game Logo" width="300">
-</p>
+# 🐍 Retro Snake Game (C++ + Raylib)
 
-# 🐍 Retro Snake Raylib Game (C++)
-
-A modern re-implementation of the classic arcade game 'Snake,' built from scratch using the C++ programming language and the simple, yet powerful, [Raylib](https://www.raylib.com/) game development library.
+A classic Snake game with modern features including high scores system, player names, and retro graphics.
 
 **By:** @Menmen770
 
 ---
 
-## 🎬 Gameplay Overview
+## 📁 Project Structure
 
-See the game in action! (Optional: Add a screenshot here later if you wish)
+```
+snake-Raylib-CPP-Templat/
+├── main.cpp              # Main game loop and state management
+├── game.h/cpp            # Game logic and rendering
+├── snake.h/cpp           # Snake entity (movement, collision)
+├── food.h/cpp            # Food spawning and texture
+├── highscore.h/cpp       # High scores system with persistence
+├── utils.h/cpp           # Helper functions (timing, collision)
+├── colors.h              # Color definitions
+├── constants.h           # Game constants (grid size, etc.)
+├── Makefile              # Build configuration
+├── resources.rc          # Windows resources
+├── Graphics/             # Game textures (food.png)
+├── Sounds/               # Sound effects (eat.mp3)
+├── backup/               # Backup of original monolithic code
+├── GAME_README.txt       # End-user documentation
+└── RetroSnake-Game.zip   # Distribution package for players
+```
 
 ---
 
-## 🚀 Getting Started (איך להריץ את המשחק)
+## 🚀 For Developers
 
 ### Prerequisites
 
-- **Compiler:** GCC or Clang (or similar C++ compiler)
-- **Library:** [Raylib 4.5+](https://www.raylib.com/) setup with your environment.
+- **MinGW-w64** (GCC compiler for Windows)
+- **Raylib 4.5+** installed at `C:/raylib/raylib`
+- **VS Code** with C/C++ extension (recommended)
 
 ### Build and Run
 
-1.  **Clone the Repository:**
-    ```bash
-    git clone [https://github.com/Menmen770/Retro-Snake-Raylib-Game.git](https://github.com/Menmen770/Retro-Snake-Raylib-Game.git)
-    cd Retro-Snake-Raylib-Game
-    ```
-2.  **Compile the code:**
-    ```bash
-    make
-    ```
-    (אם אתה משתמש ב-Makefile כפי שמופיע אצלך)
-3.  **Execute the game:**
-    ```bash
-    ./main
-    ```
+1. **Clone the Repository:**
+
+   ```bash
+   git clone https://github.com/Menmen770/Retro-Snake-Raylib-Game.git
+   cd Retro-Snake-Raylib-Game
+   ```
+
+2. **Build (Debug Mode):**
+
+   ```bash
+   mingw32-make RAYLIB_PATH=C:/raylib/raylib PROJECT_NAME=main OBJS=*.cpp BUILD_MODE=DEBUG
+   ```
+
+3. **Build (Release Mode):**
+
+   ```bash
+   mingw32-make RAYLIB_PATH=C:/raylib/raylib PROJECT_NAME=main OBJS=*.cpp
+   ```
+
+4. **Run:**
+   ```bash
+   ./main.exe
+   ```
+
+### VS Code Tasks
+
+Press `Ctrl+Shift+B` to see build tasks:
+
+- **build debug** - Debug build with symbols
+- **build release** - Optimized release build
+
+Press `F5` to build and debug.
 
 ---
 
-## 🕹️ Controls
+## 🎮 For Players
 
-| Action     | Key/Input           |
-| :--------- | :------------------ |
-| Move Up    | Up Arrow Key / W    |
-| Move Down  | Down Arrow Key / S  |
-| Move Left  | Left Arrow Key / A  |
-| Move Right | Right Arrow Key / D |
-| Pause Game | P                   |
+**Just want to play?** Extract `RetroSnake-Game.zip` and run `RetroSnake.exe` - no installation needed!
+
+### Controls
+
+| Action           | Key                 |
+| :--------------- | :------------------ |
+| Move Snake       | Arrow Keys          |
+| View High Scores | CTRL + H (in game)  |
+| View High Scores | H (from game over)  |
+| Restart Game     | SPACE (after death) |
+| Back from Scores | ESC                 |
+
+### Features
+
+- 🏆 **Top 10 High Scores** with player names
+- 🎨 **Retro pixel art** graphics
+- 🔊 **Sound effects** for eating food
+- 🎯 **Edge wrapping** - snake appears on opposite side
+- 📝 **Name entry** for new high scores
 
 ---
 
 ## 🤝 Credits
 
-- Developed by [Menmen770](https://github.com/Menmen770).
-- Built upon the amazing [Raylib](https://www.raylib.com/) library by Ramon Santamaria.
+- Developed by [Menmen770](https://github.com/Menmen770)
+- Built with [Raylib](https://www.raylib.com/) by Ramon Santamaria
+- Inspired by classic Nokia Snake
+
+---
+
+## 📄 License
+
+This project is open source and available under the MIT License.
