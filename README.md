@@ -1,8 +1,4 @@
 <p align="center">
-  <img src="Graphics/logo.png" alt="Retro Snake Game Logo" width="200">
-</p>
-
-<p align="center">
   <img src="Graphics/gameplay.png" alt="Snake Gameplay" width="600">
 </p>
 
@@ -19,13 +15,20 @@ A classic Snake game with modern features including high scores system, player n
 ```
 snake-Raylib-CPP-Templat/
 ├── main.cpp              # Main game loop and state management
-├── game.h/cpp            # Game logic and rendering
-├── snake.h/cpp           # Snake entity (movement, collision)
-├── food.h/cpp            # Food spawning and texture
-├── highscore.h/cpp       # High scores system with persistence
-├── utils.h/cpp           # Helper functions (timing, collision)
-├── colors.h              # Color definitions
-├── constants.h           # Game constants (grid size, etc.)
+├── src/                  # Source files
+│   ├── game.cpp          # Game logic and rendering
+│   ├── snake.cpp         # Snake entity (movement, collision)
+│   ├── food.cpp          # Food spawning and texture
+│   ├── highscore.cpp     # High scores system with persistence
+│   └── utils.cpp         # Helper functions (timing, collision)
+├── include/              # Header files
+│   ├── game.h
+│   ├── snake.h
+│   ├── food.h
+│   ├── highscore.h
+│   ├── utils.h
+│   ├── colors.h          # Color definitions
+│   └── constants.h       # Game constants (grid size, etc.)
 ├── Graphics/             # Game textures and images
 │   ├── logo.png          # Game logo
 │   ├── logo.ico          # Windows icon
@@ -33,6 +36,7 @@ snake-Raylib-CPP-Templat/
 │   └── food.png          # Food texture
 ├── Sounds/               # Sound effects (eat.mp3, gameOver.mp3)
 ├── backup/               # Backup of original monolithic code
+├── .vscode/              # VS Code configuration
 ├── Makefile              # Build configuration
 ├── GAME_README.txt       # End-user documentation
 └── RetroSnake-Game.zip   # Distribution package for players

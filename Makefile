@@ -374,8 +374,16 @@ OBJS = $(SRC:$(SRC_DIR)/%.c=$(OBJ_DIR)/%.o)
 
 # --- הוספות מותאמות אישיות ---
 
-# הוספת main.o לרשימת האובייקטים (נדרש עבור main.cpp בתיקיית השורש)
-OBJS += main.o
+# הגדרת תיקיות קוד מקור
+SRC_CPP_DIR = src
+INCLUDE_DIR = include
+
+# קומפילציה של כל קבצי ה-cpp בתיקיית src
+CPP_FILES = $(wildcard $(SRC_CPP_DIR)/*.cpp)
+CPP_OBJS = $(CPP_FILES:$(SRC_CPP_DIR)/%.cpp=%.o)
+
+# הוספת main.o ואובייקטים מ-src
+OBJS += main.o $(CPP_OBJS)
 
 # Generate per-asset rules to embed assets into object files without colliding with directory names
 # Uses eval to create a rule per asset:
@@ -406,7 +414,11 @@ $(PROJECT_NAME): $(OBJS)
 # Compile source files
 # NOTE: This pattern will compile every module defined on $(OBJS)
 %.o: %.cpp
-	$(CC) -c $< -o $@ $(CFLAGS) $(INCLUDE_PATHS) -D$(PLATFORM)
+	$(CC) -c $< -o $@ $(CFLAGS) -I$(INCLUDE_DIR) $(INCLUDE_PATHS) -D$(PLATFORM)
+
+# Compile files from src/ directory
+%.o: $(SRC_CPP_DIR)/%.cpp
+	$(CC) -c $< -o $@ $(CFLAGS) -I$(INCLUDE_DIR) $(INCLUDE_PATHS) -D$(PLATFORM)
 
 # Clean everything
 clean:
